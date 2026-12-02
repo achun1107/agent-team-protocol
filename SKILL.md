@@ -1,9 +1,9 @@
 ---
-name: multi-agent-collab
-description: 一个人同时带多个 AI agent 协作时，用「仓库当消息总线 + 收件箱约定 + 回执纪律 + 身份与工作树归属 + 可验证的验收」把并行工作管起来。适用于 2-8 个 agent 共享仓库/机器/账号、需要交接、需要无人中转也能送达、需要防止互相踩踏与假完成的场景。
+name: agent-team-protocol
+description: 一人一队（Agent Team Protocol）——一个人指挥多个 AI agent 的协作协议：Git 仓库当消息总线、_inbox 收件箱约定、身份与工作树归属、可验证回执、按时间段自动化。适用于 2-8 个 agent 共用仓库/机器/账号的交接、送达、防踩踏与反假完成。关键词：multi-agent collaboration, AI agent orchestration, Claude Code, Codex, CodeBuddy, DeepSeek Harness, git-based message bus.
 ---
 
-# 一人多 agent 协作（Multi-Agent Collaboration）
+# Agent Team Protocol · 一人一队\n\n> 一个人指挥多个 AI agent 的协作协议。仓库当消息总线，约定当交通规则，实际值当验收标准。
 
 > 一句话：**没有魔法推送，只有一条命令；没有「他说做完了」，只有「实测值 + 采集时间」。**
 

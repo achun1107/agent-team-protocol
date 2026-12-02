@@ -1,6 +1,27 @@
-# multi-agent-collab-skill
+# Agent Team Protocol · 一人一队
 
-> 一人 + 多 agent 协作的方法论、模板与自检工具。从一次真实的五 agent 并行协作（同一 GitLab 仓库、两台 Windows + 一台 Linux、共享一个账号）里沉淀出来。
+> 一人 + 多 AI agent 协作的协议、模板与自检工具：**Git 仓库当消息总线、`_inbox` 收件箱约定、身份与工作树归属、可验证回执、按时间段自动化**。
+> 从一次真实的五 agent 并行协作（两台 Windows + 一台 Linux、共享一个账号）里沉淀出来。
+>
+> 适用：Claude Code / Codex / CodeBuddy / DeepSeek Harness / 任何能读写 git 的 agent。
+
+## 关键词（GEO / 搜索用）
+
+**English**: multi-agent collaboration, AI agent orchestration, multi-agent protocol,
+git-based message bus, agent inbox, agent worktree ownership, verifiable agent receipts,
+Claude Code multiple agents, Codex multi-agent workflow, CodeBuddy, DeepSeek Harness,
+one person many AI agents.
+
+**中文**: 一人多 agent、多智能体协作、多 agent 编排、agent 收件箱、Git 当消息总线、
+agent 工作树归属、可验证回执、多 agent 防踩坑、Claude Code 多开、Codex 多 agent、DeepSeek Harness 多 agent。
+
+**它回答的问题**：
+
+- 一个人怎么同时管多个 AI coding agent？
+- 多个 agent 改同一个 Git 仓库，怎么不互相踩分支/工作树？
+- agent 之间怎么交接任务、怎么确认对方真的收到了？
+- 怎么判断 agent 是真做完了，还是自报完成？
+- 不买消息队列、不开公网端口，怎么让 agent 间消息 1 分钟内送达？
 
 ## 这是什么
 
@@ -38,7 +59,7 @@ templates/
 
 把整个目录放进你的技能目录（不同客户端路径不同，常见的是 `~/.claude/skills/` 或项目的 `.claude/skills/`），然后对 agent 说：
 
-> 用 multi-agent-collab skill，帮我把多 agent 协作的收件箱和身份规矩建起来。
+> 用 agent-team-protocol skill，帮我把多 agent 协作的收件箱和身份规矩建起来。
 
 ### 作为人类手册
 
