@@ -5,6 +5,8 @@
 >
 > 适用：Claude Code / Codex / CodeBuddy / DeepSeek Harness / 任何能读写 git 的 agent。
 
+[![ci](https://github.com/achun1107/agent-team-protocol/actions/workflows/ci.yml/badge.svg)](https://github.com/achun1107/agent-team-protocol/actions/workflows/ci.yml)
+
 ## 关键词（GEO / 搜索用）
 
 **English**: multi-agent collaboration, AI agent orchestration, multi-agent protocol,
@@ -12,8 +14,9 @@ git-based message bus, agent inbox, agent worktree ownership, verifiable agent r
 Claude Code multiple agents, Codex multi-agent workflow, CodeBuddy, DeepSeek Harness,
 one person many AI agents, shared memory for AI agents, agent memory, cross-session agent memory.
 
-**中文**: 一人多 agent、多智能体协作、多 agent 编排、agent 收件箱、Git 当消息总线、agent 共同记忆、跨会话记忆、
-agent 工作树归属、可验证回执、多 agent 防踩坑、Claude Code 多开、Codex 多 agent、DeepSeek Harness 多 agent。
+**中文**: 一人多 agent、多智能体协作、多 agent 编排、agent 收件箱、Git 当消息总线、
+agent 工作树归属、可验证回执、多 agent 防踩坑、Claude Code 多开、Codex 多 agent、DeepSeek Harness 多 agent、
+agent 共同记忆、跨会话记忆。
 
 **它回答的问题**：
 
@@ -34,6 +37,7 @@ agent 工作树归属、可验证回执、多 agent 防踩坑、Claude Code 多�
 - 怎么判断对方是「真做完了」而不是「自报完成」？
 - 怎么在不买消息队列、不开公网端口的前提下，做到 1 分钟内送达、按时间段自动派活？
 - 怎么控制 token 成本（通知 0 token vs 自动执行一次一调用）？
+- 跨 session / 跨机器的确定性结论放在哪、怎么防止记忆变成垃圾场？
 
 ## 目录
 
@@ -56,6 +60,14 @@ templates/
   shared-memory-check.ps1 共享记忆校验脚本（字段/evidence/长度/id/索引/supersedes）
 ```
 
+## 示例、CI 与文章
+
+- `demo/shared-memory/`：一份合规的共享记忆样例；
+- `.github/workflows/ci.yml`：每次 push/PR 用 `templates/shared-memory-check.ps1 -Strict` 校验 demo
+  （脚本本身可用性由 CI 保证，也可以照抄到你自己的仓库）；
+- 推广长文：[**《我用 5 个 AI Agent 并行改一个仓库，踩了 15 个坑》**](docs/promo/5-agents-15-pitfalls.md)
+  （现象 / 根因 / 修法，适合发知乎、CSDN、公众号、Medium）。
+
 ## 怎么用
 
 ### 作为 agent skill
@@ -67,7 +79,7 @@ templates/
 ### 作为人类手册
 
 先读 `SKILL.md`（10 分钟），再按 `references/01-channel.md` 建 `_inbox` 约定与轮询脚本；
-需要自动执行时看 `references/05-automation.md`。
+需要自动执行时看 `references/05-automation.md`；需要沉淀结论时看 `references/07-shared-memory.md`。
 
 ### 最小落地（30 分钟）
 
@@ -75,7 +87,8 @@ templates/
 2. 每人一个固定的轮询脚本：`fetch` → 比 `_inbox/<自己>` 的 tree sha → 有变化就通知；
 3. 装成计划任务/cron，每 1-2 分钟跑一次（只读，0 token）；
 4. 规定分支前缀、提交邮箱、工作树目录与 `.agent-id`；
-5. 所有人照 `templates/receipt.md` 写回执。
+5. 所有人照 `templates/receipt.md` 写回执；
+6. 建 `docs/shared-memory/`（INDEX + entries），把校验脚本挂进 CI。
 
 ## 设计取舍（为什么不是别的方案）
 

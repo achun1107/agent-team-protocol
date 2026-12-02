@@ -1,0 +1,20 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shared-memory-check:
+    name: shared-memory-check (demo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PowerShell version
+        shell: pwsh
+        run: $PSVersionTable.PSVersion.ToString()
+
+      - name: Run shared-memory checker on demo data (strict)
+        shell: pwsh
+        run: ./templates/shared-memory-check.ps1 -Root demo/shared-memory -Strict
