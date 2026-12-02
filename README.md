@@ -44,12 +44,12 @@ agent 共同记忆、跨会话记忆。
 ```
 SKILL.md                  ← 给 agent 加载的主入口
 references/
-  01-channel.md          仓库当消息总线（_inbox / MR / 轮询 / 送达）
+  01-channel.md          仓库当消息总线（_inbox / 派单四项 / 轮询 / 送达 / 归档）
   02-identity.md         身份纪律（前缀 / 邮箱 / 别名 / commit 尾段）
-  03-worktree.md         工作树归属（固定目录 / .agent-id / 主检出只读）
+  03-worktree.md         工作树归属（固定目录 / .agent-id / 两种 agent / 看板独占写）
   04-verification.md     验收（判据 / 假完成清单 / 回执）
-  05-automation.md       时间段自动化（A/B/C/D 四模式 / 队列 / 成本）
-  06-lessons.md          15 条实战踩坑与修法
+  05-automation.md       时间段自动化（A/B/C/D 四模式 / 队列 / 成本 / 过程产物占比）
+  06-lessons.md          19 条实战踩坑与修法
   07-shared-memory.md    共同记忆（准入五条/条目格式/生命周期/门禁）
 templates/
   inbox-message.md       收件箱消息模板
@@ -66,7 +66,7 @@ templates/
 - `.github/workflows/ci.yml`：每次 push/PR 用 `templates/shared-memory-check.ps1 -Strict` 校验 demo
   （脚本本身可用性由 CI 保证，也可以照抄到你自己的仓库）；
 - 推广长文：[**《我用 5 个 AI Agent 并行改一个仓库，踩了 15 个坑》**](docs/promo/5-agents-15-pitfalls.md)
-  （现象 / 根因 / 修法，适合发知乎、CSDN、公众号、Medium）。
+  （现象 / 根因 / 修法，适合发知乎、CSDN、公众号、Medium；写的是前 15 条，16–19 是 2026-12 补的「派单 / 口径」四条）。
 
 ## 怎么用
 

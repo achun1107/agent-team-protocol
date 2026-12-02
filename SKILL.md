@@ -38,7 +38,7 @@ description: 一人一队（Agent Team Protocol）——一个人指挥多个 AI
 1. **一个 agent 一个身份**：分支前缀 `<agent>-receipt-*`、提交邮箱 `<agent>@…`、commit 尾段 `Agent: <agent>`。历史别名只进映射表，不再新建。
 2. **一个 agent 一个固定工作树**：`wt-<agent>`，目录里放 `.agent-id` / `.agent-window`；主检出只读，**谁最后离开主检出，谁切回 main**。
 3. **不推 main、不推别人的分支**：跨 agent 只读（按不可变 sha），写自己的分支，合 main 走 MR，由 owner/监工合。
-4. **收件箱约定**：给谁留话 = 写 `docs/handover/_inbox/<对方>/<日期>-<时间>-<我>.md`；送达 = 进 main；读取 = 比较 `_inbox/<自己>` 的 tree sha（或轮询 main sha）。
+4. **收件箱约定 + 派单四项**：给谁留话 = 写 `docs/handover/_inbox/<对方>/<日期>-<时间>-<我>.md`；送达 = 进 main；读取 = 比较 `_inbox/<自己>` 的 tree sha（或轮询 main sha）。**派单一律写四项：做什么 / 验收标准 / 什么时候要 / 做完就停**；验收后由调度者 `git mv` 到 `_done/<年月>/<agent>/`，看板只由调度者写。
 5. **回执纪律**：每条结论写实际值（sha / 条数 / 用户名 / 命令输出）；写「采集于 YYYY-MM-DD HH:MM」；做不到就写「未验/卡在哪」，不写「已完成」。
 6. **验收判据必须落在目标维度**：状态码 ≠ 修好了；测试 exit 0 ≠ 有用例；合了 main ≠ 线上在跑；自检一片 ✔ ≠ 真跑过。
 7. **成本有开关**：通知类 0 token；自动执行类每次一条任务一次模型调用。默认关、按时间段开、有每小时上限、有 allow 开关。
@@ -76,7 +76,7 @@ description: 一人一队（Agent Team Protocol）——一个人指挥多个 AI
 
 收工
   8) 推自己的分支（-f 覆盖自己分支）
-  9) 给收件人写 _inbox/<对方>/（或更新看板）
+  9) 给收件人写 _inbox/<对方>/（看板只由调度者写，执行方不要改）
   10) 若需要进 main：开 MR，标题/描述写清实际改动与验证
   11) 主检出切回 main（若你最后离开）
 ```
@@ -87,12 +87,12 @@ description: 一人一队（Agent Team Protocol）——一个人指挥多个 AI
 
 | 文件 | 用途 |
 |---|---|
-| `references/01-channel.md` | 仓库当消息总线：_inbox、MR、轮询、送达规则 |
+| `references/01-channel.md` | 仓库当消息总线：_inbox、派单四项、轮询、送达、归档 |
 | `references/02-identity.md` | 身份：前缀、邮箱、别名映射、commit 尾段 |
-| `references/03-worktree.md` | 工作树归属：固定目录、.agent-id、主检出只读 |
+| `references/03-worktree.md` | 工作树归属：固定目录、.agent-id、两种 agent、看板独占写 |
 | `references/04-verification.md` | 验收：判据、假完成清单、回执模板 |
-| `references/05-automation.md` | 时间段自动化：A/B/C/D 四模式、队列、成本控制 |
-| `references/06-lessons.md` | 实战踩坑清单（15 条，含修法） |
+| `references/05-automation.md` | 时间段自动化：A/B/C/D 四模式、队列、成本控制、过程产物占比 |
+| `references/06-lessons.md` | 实战踩坑清单（19 条，含修法） |
 | `templates/inbox-message.md` | 收件箱消息模板 |
 | `templates/receipt.md` | 回执模板 |
 | `templates/board.md` | 看板模板 |
@@ -108,6 +108,7 @@ description: 一人一队（Agent Team Protocol）——一个人指挥多个 AI
 ✗ 两个 agent 共用一个工作树（换手必须改 .agent-id + 协议登记）
 ✗ 用 FETCH_HEAD 当通道；用工作区当前状态当「最新」
 ✗ 把「跑了命令」当「目标达成」；把「合了 main」当「线上生效」
+✗ 派单前不查业务归属、派单里不写「做完就停」；让执行方去改看板（看板只由调度者写）
 ✗ 让自动化默认全开（必须先 allow 开关 + 时间段）
 ```
 
