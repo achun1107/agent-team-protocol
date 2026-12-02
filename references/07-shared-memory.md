@@ -124,7 +124,11 @@ stale      待复核（读到它不要照着做，先自己验一遍）
 · 走「分支 + MR」，不在 main 裸提交
 ```
 
-**没有门禁的记忆 = 几周后没人敢信、也没人敢删。**
+本 skill 附带现成模板（字段/evidence/长度/id/索引/supersedes 全查）：
+
+`powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File templates/shared-memory-check.ps1 -Root docs/shared-memory -Strict
+`\n\n**没有门禁的记忆 = 几周后没人敢信、也没人敢删。**
 
 ---
 

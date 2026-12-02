@@ -53,6 +53,7 @@ templates/
   board.md               看板模板
   selftest.ps1           一条命令自检（Windows PowerShell）
   shared-memory-entry.md 共享记忆条目模板
+  shared-memory-check.ps1 共享记忆校验脚本（字段/evidence/长度/id/索引/supersedes）
 ```
 
 ## 怎么用
