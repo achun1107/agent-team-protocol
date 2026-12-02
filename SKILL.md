@@ -33,7 +33,7 @@ description: 一人一队（Agent Team Protocol）——一个人指挥多个 AI
 
 ---
 
-## 七条铁律
+## 八条铁律
 
 1. **一个 agent 一个身份**：分支前缀 `<agent>-receipt-*`、提交邮箱 `<agent>@…`、commit 尾段 `Agent: <agent>`。历史别名只进映射表，不再新建。
 2. **一个 agent 一个固定工作树**：`wt-<agent>`，目录里放 `.agent-id` / `.agent-window`；主检出只读，**谁最后离开主检出，谁切回 main**。
@@ -42,6 +42,7 @@ description: 一人一队（Agent Team Protocol）——一个人指挥多个 AI
 5. **回执纪律**：每条结论写实际值（sha / 条数 / 用户名 / 命令输出）；写「采集于 YYYY-MM-DD HH:MM」；做不到就写「未验/卡在哪」，不写「已完成」。
 6. **验收判据必须落在目标维度**：状态码 ≠ 修好了；测试 exit 0 ≠ 有用例；合了 main ≠ 线上在跑；自检一片 ✔ ≠ 真跑过。
 7. **成本有开关**：通知类 0 token；自动执行类每次一条任务一次模型调用。默认关、按时间段开、有每小时上限、有 allow 开关。
+8. **共同记忆**：跨 session / 跨机器的确定性结论写进仓库 docs/shared-memory/（准入五条 + 固定字段 + 索引门禁），不要依赖上下文；只改 status 不删条目。
 
 ---
 
@@ -54,6 +55,7 @@ description: 一人一队（Agent Team Protocol）——一个人指挥多个 AI
 第 4 步  建身份与工作树规矩  前缀、邮箱、.agent-id、主检出只读
 第 5 步  建回执/看板模板      references/ 与 templates/ 直接抄
 第 6 步  按需接自动执行      通知（0 token）→ 队列 → 定时自动化（一次任务一次调用）
+第 7 步  建共同记忆          docs/shared-memory/（INDEX + entries + 校验/索引脚本）
 ```
 
 ---
@@ -64,18 +66,19 @@ description: 一人一队（Agent Team Protocol）——一个人指挥多个 AI
 开工前
   1) git fetch origin main
   2) 读自己 _inbox/<自己> 的 tree sha；变了就去读新文件
-  3) git status：树干净、在 main 或自己的分支、不是主检出
+  3) 读 docs/shared-memory/INDEX.md：按 scope 找相关结论；superseded 不照做、stale 先验
+  4) git status：树干净、在 main 或自己的分支、不是主检出
 
 干活
-  4) 在 wt-<自己> 里、自己的分支上做
-  5) 不碰别人分支；跨读用不可变 sha
-  6) 每完成一项，写自己那份回执（实际值 + 采集时间）
+  5) 在 wt-<自己> 里、自己的分支上做
+  6) 不碰别人分支；跨读用不可变 sha
+  7) 每完成一项，写自己那份回执（实际值 + 采集时间）；有确定性结论就写一条共享记忆
 
 收工
-  7) 推自己的分支（-f 覆盖自己分支）
-  8) 给收件人写 _inbox/<对方>/（或更新看板）
-  9) 若需要进 main：开 MR，标题/描述写清实际改动与验证
-  10) 主检出切回 main（若你最后离开）
+  8) 推自己的分支（-f 覆盖自己分支）
+  9) 给收件人写 _inbox/<对方>/（或更新看板）
+  10) 若需要进 main：开 MR，标题/描述写清实际改动与验证
+  11) 主检出切回 main（若你最后离开）
 ```
 
 ---

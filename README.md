@@ -10,9 +10,9 @@
 **English**: multi-agent collaboration, AI agent orchestration, multi-agent protocol,
 git-based message bus, agent inbox, agent worktree ownership, verifiable agent receipts,
 Claude Code multiple agents, Codex multi-agent workflow, CodeBuddy, DeepSeek Harness,
-one person many AI agents.
+one person many AI agents, shared memory for AI agents, agent memory, cross-session agent memory.
 
-**中文**: 一人多 agent、多智能体协作、多 agent 编排、agent 收件箱、Git 当消息总线、
+**中文**: 一人多 agent、多智能体协作、多 agent 编排、agent 收件箱、Git 当消息总线、agent 共同记忆、跨会话记忆、
 agent 工作树归属、可验证回执、多 agent 防踩坑、Claude Code 多开、Codex 多 agent、DeepSeek Harness 多 agent。
 
 **它回答的问题**：
@@ -46,11 +46,13 @@ references/
   04-verification.md     验收（判据 / 假完成清单 / 回执）
   05-automation.md       时间段自动化（A/B/C/D 四模式 / 队列 / 成本）
   06-lessons.md          15 条实战踩坑与修法
+  07-shared-memory.md    共同记忆（准入五条/条目格式/生命周期/门禁）
 templates/
   inbox-message.md       收件箱消息模板
   receipt.md             回执模板
   board.md               看板模板
   selftest.ps1           一条命令自检（Windows PowerShell）
+  shared-memory-entry.md 共享记忆条目模板
 ```
 
 ## 怎么用
