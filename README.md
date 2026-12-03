@@ -23,6 +23,7 @@ agent 共同记忆、跨会话记忆。
 - 一个人怎么同时管多个 AI coding agent？
 - 多个 agent 改同一个 Git 仓库，怎么不互相踩分支/工作树？
 - agent 之间怎么交接任务、怎么确认对方真的收到了？
+- 派单发出去没回音，怎么区分「他没收到」和「他没做」？
 - 怎么判断 agent 是真做完了，还是自报完成？
 - 不买消息队列、不开公网端口，怎么让 agent 间消息 1 分钟内送达？
 
@@ -44,12 +45,12 @@ agent 共同记忆、跨会话记忆。
 ```
 SKILL.md                  ← 给 agent 加载的主入口
 references/
-  01-channel.md          仓库当消息总线（_inbox / 派单四项 / 轮询 / 送达 / 归档）
+  01-channel.md          仓库当消息总线（_inbox / 派单四项 / 轮询 / 送达链路 / 48h 无回执排查 / 三种节奏 / 归档）
   02-identity.md         身份纪律（前缀 / 邮箱 / 别名 / commit 尾段）
   03-worktree.md         工作树归属（固定目录 / .agent-id / 两种 agent / 看板独占写）
-  04-verification.md     验收（判据 / 假完成清单 / 回执）
+  04-verification.md     验收（判据 / 假完成清单 / 回执 / 交付物必须收件人能打开）
   05-automation.md       时间段自动化（A/B/C/D 四模式 / 队列 / 成本 / 过程产物占比）
-  06-lessons.md          19 条实战踩坑与修法
+  06-lessons.md          23 条实战踩坑与修法（现象 / 根因 / 判据 / 修法）
   07-shared-memory.md    共同记忆（准入五条/条目格式/生命周期/门禁）
 templates/
   inbox-message.md       收件箱消息模板
@@ -66,7 +67,7 @@ templates/
 - `.github/workflows/ci.yml`：每次 push/PR 用 `templates/shared-memory-check.ps1 -Strict` 校验 demo
   （脚本本身可用性由 CI 保证，也可以照抄到你自己的仓库）；
 - 推广长文：[**《我用 5 个 AI Agent 并行改一个仓库，踩了 15 个坑》**](docs/promo/5-agents-15-pitfalls.md)
-  （现象 / 根因 / 修法，适合发知乎、CSDN、公众号、Medium；写的是前 15 条，16–19 是 2026-12 补的「派单 / 口径」四条）。
+  （现象 / 根因 / 判据 / 修法，适合发知乎、CSDN、公众号、Medium；写的是前 15 条，16–23 是 2026-12 补的「派单 / 口径 / 角色 / 交付 / 分支 / 送达」八条）。
 
 ## 怎么用
 

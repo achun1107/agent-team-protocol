@@ -33,16 +33,27 @@ description: 一人一队（Agent Team Protocol）——一个人指挥多个 AI
 
 ---
 
-## 八条铁律
+## 九条铁律
 
-1. **一个 agent 一个身份**：分支前缀 `<agent>-receipt-*`、提交邮箱 `<agent>@…`、commit 尾段 `Agent: <agent>`。历史别名只进映射表，不再新建。
-2. **一个 agent 一个固定工作树**：`wt-<agent>`，目录里放 `.agent-id` / `.agent-window`；主检出只读，**谁最后离开主检出，谁切回 main**。
-3. **不推 main、不推别人的分支**：跨 agent 只读（按不可变 sha），写自己的分支，合 main 走 MR，由 owner/监工合。
-4. **收件箱约定 + 派单四项**：给谁留话 = 写 `docs/handover/_inbox/<对方>/<日期>-<时间>-<我>.md`；送达 = 进 main；读取 = 比较 `_inbox/<自己>` 的 tree sha（或轮询 main sha）。**派单一律写四项：做什么 / 验收标准 / 什么时候要 / 做完就停**；验收后由调度者 `git mv` 到 `_done/<年月>/<agent>/`，看板只由调度者写。
-5. **回执纪律**：每条结论写实际值（sha / 条数 / 用户名 / 命令输出）；写「采集于 YYYY-MM-DD HH:MM」；做不到就写「未验/卡在哪」，不写「已完成」。
-6. **验收判据必须落在目标维度**：状态码 ≠ 修好了；测试 exit 0 ≠ 有用例；合了 main ≠ 线上在跑；自检一片 ✔ ≠ 真跑过。
-7. **成本有开关**：通知类 0 token；自动执行类每次一条任务一次模型调用。默认关、按时间段开、有每小时上限、有 allow 开关。
-8. **共同记忆**：跨 session / 跨机器的确定性结论写进仓库 docs/shared-memory/（准入五条 + 固定字段 + 索引门禁），不要依赖上下文；只改 status 不删条目。
+1. **不要假设，去查询** —— 最贵的一条，另外八条都是它的展开：
+
+   ```
+   不假设归谁       → 查归属表 / 查对方职责正文
+   不假设他收到     → 查对方最后一次 commit 时间
+   不假设他会停     → 派单里写死「做完就停」
+   不假设活做完了   → 自己去跑一遍验证
+   ```
+
+   **具体规则会过时，这条不会。** 每一个「我以为」都要换成一个能贴进回执的实际值。
+
+2. **一个 agent 一个身份**：分支前缀 `<agent>-receipt-*`、提交邮箱 `<agent>@…`、commit 尾段 `Agent: <agent>`。历史别名只进映射表，不再新建。
+3. **一个 agent 一个固定工作树**：`wt-<agent>`，目录里放 `.agent-id` / `.agent-window`；主检出只读，**谁最后离开主检出，谁切回 main**。
+4. **不推 main、不推别人的分支**：跨 agent 只读（按不可变 sha），写自己的分支，合 main 走 MR，由 owner/监工合。
+5. **收件箱约定 + 派单四项**：给谁留话 = 写 `docs/handover/_inbox/<对方>/<日期>-<时间>-<我>.md`；送达 = 进 main；读取 = 比较 `_inbox/<自己>` 的 tree sha（或轮询 main sha）。**派单一律写四项：做什么 / 验收标准 / 什么时候要 / 做完就停**；验收后由调度者 `git mv` 到 `_done/<年月>/<agent>/`，看板只由调度者写。
+6. **回执纪律**：每条结论写实际值（sha / 条数 / 用户名 / 命令输出）；写「采集于 YYYY-MM-DD HH:MM」；做不到就写「未验/卡在哪」，不写「已完成」。交付物**要么进 git，要么全文贴进回执** —— 落在某个 agent 本地的等于没交付。
+7. **验收判据必须落在目标维度**：状态码 ≠ 修好了；测试 exit 0 ≠ 有用例；合了 main ≠ 线上在跑；自检一片 ✔ ≠ 真跑过。
+8. **成本有开关**：通知类 0 token；自动执行类每次一条任务一次模型调用。默认关、按时间段开、有每小时上限、有 allow 开关。
+9. **共同记忆**：跨 session / 跨机器的确定性结论写进仓库 docs/shared-memory/（准入五条 + 固定字段 + 索引门禁），不要依赖上下文；只改 status 不删条目。
 
 ---
 
@@ -87,12 +98,12 @@ description: 一人一队（Agent Team Protocol）——一个人指挥多个 AI
 
 | 文件 | 用途 |
 |---|---|
-| `references/01-channel.md` | 仓库当消息总线：_inbox、派单四项、轮询、送达、归档 |
+| `references/01-channel.md` | 仓库当消息总线：_inbox、派单四项、轮询、送达链路、48h 无回执排查、三种节奏、归档 |
 | `references/02-identity.md` | 身份：前缀、邮箱、别名映射、commit 尾段 |
 | `references/03-worktree.md` | 工作树归属：固定目录、.agent-id、两种 agent、看板独占写 |
-| `references/04-verification.md` | 验收：判据、假完成清单、回执模板 |
+| `references/04-verification.md` | 验收：判据、假完成清单、回执模板（含「交付物必须收件人能打开」） |
 | `references/05-automation.md` | 时间段自动化：A/B/C/D 四模式、队列、成本控制、过程产物占比 |
-| `references/06-lessons.md` | 实战踩坑清单（19 条，含修法） |
+| `references/06-lessons.md` | 实战踩坑清单（23 条，含现象/根因/判据/修法） |
 | `templates/inbox-message.md` | 收件箱消息模板 |
 | `templates/receipt.md` | 回执模板 |
 | `templates/board.md` | 看板模板 |
